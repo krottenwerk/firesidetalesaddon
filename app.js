@@ -122,9 +122,7 @@
     lb.showModal();
   };
   if (lb) {
-    lb.addEventListener("click", function (e) {
-      if (e.target === lb || e.target.closest(".lbclose")) lb.close();
-    });
+    lb.addEventListener("click", function () { lb.close(); });
   }
 
   /* screenshot carousel (coverflow) */

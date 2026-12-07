@@ -134,11 +134,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,.ftw:focus-visible{outl
 .cfdots button:before{content:"";width:10px;height:10px;border:2px solid #f08a2e;background:transparent}
 .cfdots button[aria-current="true"]:before{background:#ff5400;border-color:#ff5400}
 .cfdots button:focus-visible{outline:2px solid #f6cf7a}
-.lightbox{border:2px solid #f08a2e;background:#0e0b0a;padding:0;max-width:min(96vw,1200px);max-height:94vh;overflow:auto}
-.lightbox::backdrop{background:rgba(8,6,5,.88)}
-.lightbox img{display:block;max-width:100%;height:auto}
-.lbclose{position:absolute;top:6px;right:8px;width:40px;height:40px;border:2px solid #4a3423;background:#0e0b0a;color:#fff1dc;font-size:26px;line-height:1;cursor:pointer}
-.lbclose:hover,.lbclose:focus-visible{border-color:#f08a2e;outline:none}
+.lightbox{border:2px solid #f08a2e;background:#0e0b0a;padding:0;max-width:min(96vw,1200px);max-height:94vh;overflow:auto;cursor:zoom-out}
+.lightbox::backdrop{background:rgba(8,6,5,.88);cursor:zoom-out}
+.lightbox img{display:block;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;margin:0 auto;object-fit:contain}
+.lbhint{margin:0;padding:10px 12px;text-align:center;font-size:13px;letter-spacing:.08em;color:#f2bc82;border-top:1px solid #4a3423}
 
 @media (prefers-reduced-motion:reduce){.cf.on .cfslide{transition:none}.ftw:hover{animation:none;transform:translateY(-2px)}.btn:hover{transform:none}}
 
