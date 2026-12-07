@@ -57,16 +57,22 @@
 <div class="wrap">
 <p class="kicker">Try it right here</p>
 <h2 class="h2">Forge your <span class="hot">own words.</span></h2>
-<p class="lead">Write a line like you would in the addon. Placeholders fill in by themselves: {t} for your target, {z} for the zone, {p} for your name.</p>
+<p class="lead">Write a line like you would in the addon. Placeholders fill in by themselves: {t} target, {z} zone, {me} your name, {race} your race, {class} your class, {guild} your guild. Pick any zone you like.</p>
 <div class="forgegrid">
 
 <div class="panel">
 <div>
-<span class="lbl">Start from an example</span>
+<span class="lbl">1 · Pick your character</span>
+<div class="pills" id="races" role="group" aria-label="Race"></div>
+<div class="pills" id="classes" role="group" aria-label="Class" style="margin-top:8px"></div>
+<p class="note" style="margin:8px 0 0">Any mix works here. In the game, the usual race and class rules apply.</p>
+</div>
+<div>
+<span class="lbl">2 · Start from an example</span>
 <div class="pills" id="examples"></div>
 </div>
 <div>
-<label class="lbl" for="ftline">Your line</label>
+<label class="lbl" for="ftline">3 · Your line</label>
 <input id="ftline" class="field" type="text" maxlength="120" autocomplete="off" spellcheck="false">
 <div class="row" style="margin-top:10px">
 <span id="tokens" class="row"></span>

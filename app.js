@@ -1,10 +1,13 @@
 (function () {
   "use strict";
-  var ZONES = ["Durotar", "The Barrens", "Orgrimmar"];
+  var ZONES = ["Durotar", "The Barrens", "Orgrimmar", "Elwynn Forest", "Westfall", "Thousand Needles"];
+  var RACES = [["Bronzebeard", "Dwarf"], ["Coljin", "Troll"], ["Grukk", "Orc"], ["Aldric", "Human"], ["Sylrin", "Night Elf"]];
+  var CLASSES = ["Hunter", "Priest", "Druid", "Warlock"];
+  var GUILD = "Fireside Circle";
   var TARGETS = ["Franky", "Vol'jin", "a stranger"];
   var MAX = 120;
-  var state = { zi: 0, ti: 0, ch: "say", draft: "Fine night in {z}, {t}. Pull up a log, mon.", log: [] };
-  var SEED = { text: "Coljin Tuskbane warms his hands at the fire.", cls: "c-emote" };
+  var state = { ri: 1, ci: 0, zi: 0, ti: 0, ch: "say", draft: "Fine night in {z}, {t}. Pull up a log, mon.", log: [] };
+  var seed = function () { return { text: RACES[state.ri][0] + " warms their hands at the fire.", cls: "c-emote" }; };
 
   function $(id) { return document.getElementById(id); }
 
@@ -26,13 +29,14 @@
   if (!field) return;
 
   function fill(s) {
-    return s.split("{t}").join(TARGETS[state.ti]).split("{z}").join(ZONES[state.zi]).split("{p}").join("Coljin");
+    return s.split("{t}").join(TARGETS[state.ti]).split("{z}").join(ZONES[state.zi]).split("{me}").join(RACES[state.ri][0]).split("{p}").join(RACES[state.ri][0]).split("{race}").join(RACES[state.ri][1]).split("{class}").join(CLASSES[state.ci]).split("{guild}").join(GUILD);
   }
   function fmt(ch, s) {
     var t = fill(s).trim() || "…";
-    if (ch === "emote") return { text: "Coljin Tuskbane " + t, cls: "c-emote" };
-    if (ch === "yell") return { text: "[Coljin Tuskbane] yells: " + t, cls: "c-yell" };
-    return { text: "[Coljin Tuskbane] says: " + t, cls: "c-say" };
+    var me = RACES[state.ri][0];
+    if (ch === "emote") return { text: me + " " + t, cls: "c-emote" };
+    if (ch === "yell") return { text: "[" + me + "] yells: " + t, cls: "c-yell" };
+    return { text: "[" + me + "] says: " + t, cls: "c-say" };
   }
   function pill(label, pressed, onClick, extra) {
     var b = document.createElement("button");
@@ -64,9 +68,15 @@
   function renderLog() {
     var host = $("log");
     host.textContent = "";
-    (state.log.length ? state.log : [SEED]).forEach(function (o) { host.appendChild(line(o)); });
+    (state.log.length ? state.log : [seed()]).forEach(function (o) { host.appendChild(line(o)); });
   }
   function renderControls() {
+    fillPills("races", RACES.map(function (r, i) {
+      return pill(r[0] + " (" + r[1] + ")", state.ri === i, function () { state.ri = i; renderControls(); renderPreview(); renderLog(); });
+    }));
+    fillPills("classes", CLASSES.map(function (c, i) {
+      return pill(c, state.ci === i, function () { state.ci = i; renderControls(); renderPreview(); });
+    }));
     fillPills("chans", [["say", "Say"], ["emote", "Emote"], ["yell", "Yell"]].map(function (c) {
       return pill(c[1], state.ch === c[0], function () { state.ch = c[0]; renderControls(); renderPreview(); });
     }));
@@ -86,13 +96,14 @@
   fillPills("examples", [
     ["Greet", "Well met, {t}! Da fire in {z} is warm tonight.", "say"],
     ["Emote", "grins at {t} and tosses a log onto the fire.", "emote"],
-    ["Yell", "{z} will hear of dis, mon! FOR DA HORDE!", "yell"]
+    ["Yell", "{z} will hear of dis, mon! Come to da fire, {t}!", "yell"],
+    ["Intro", "I am {me}, a {race} {class} of {guild}. Well met, {t}!", "say"]
   ].map(function (e) {
     return pill(e[0], null, function () { state.ch = e[2]; setDraft(e[1]); renderControls(); });
   }));
 
   var tokHost = $("tokens");
-  [["{t}", "target"], ["{z}", "zone"], ["{p}", "your name"]].forEach(function (k) {
+  [["{t}", "target"], ["{z}", "zone"], ["{me}", "your name"], ["{race}", "your race"], ["{class}", "your class"], ["{guild}", "your guild"]].forEach(function (k) {
     tokHost.appendChild(pill("+ " + k[0], null, function () {
       var d = state.draft;
       setDraft(d === "" || /\s$/.test(d) ? d + k[0] : d + " " + k[0]);
