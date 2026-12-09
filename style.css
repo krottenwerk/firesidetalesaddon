@@ -206,4 +206,4 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 .legal .upd{font-size:14px;color:#f2bc82;margin-top:36px}
 @container (max-width:560px){.footin .footnote{margin-left:0}}
 
-.ingame{padding:clamp(32px,5cqi,64px) 0;background:#0e0b0a}.ingame .wrap{display:flex;flex-direction:column;align-items:center;gap:16px}.ingameimg{display:block;width:100%;max-width:800px;height:auto;border:2px solid #4a3423;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.ingame{padding:clamp(32px,5cqi,64px) 0;background:#0e0b0a;overflow:hidden}.ingame .kicker{text-align:center;margin:0 0 16px}.ingameimg{display:block;box-sizing:border-box;width:100%;max-width:800px;min-width:0;height:auto;aspect-ratio:5/4;margin:0 auto;border:2px solid #4a3423;box-shadow:0 18px 40px rgba(0,0,0,.55)}
